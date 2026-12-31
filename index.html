@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10130d">
+  <title>NADA — Personal Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261229-5">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="NADA dashboard">
+      <span class="brand-symbol"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><b>NADA<span>.</span></b><small>PERSONAL ANALYTICS</small></span>
+    </a>
+    <div class="side-caption">مساحة العمل</div>
+    <nav class="side-nav" aria-label="القائمة الرئيسية">
+      <button class="nav-item active" data-view="overview"><i>▦</i><span>نظرة عامة</span><kbd>01</kbd></button>
+      <button class="nav-item" data-view="tasks"><i>☷</i><span>المهام والتركيز</span><kbd>02</kbd></button>
+      <button class="nav-item" data-view="habits"><i>✳</i><span>العادات اليومية</span><kbd>03</kbd></button>
+      <button class="nav-item" data-view="savings"><i>◈</i><span>التحويشة</span><kbd>04</kbd></button>
+      <button class="nav-item" data-view="insights"><i>⌁</i><span>التحليلات</span><kbd>05</kbd></button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-quote"><span class="quote-mark">“</span><p>Small steps.<br><b>Remarkable progress.</b></p><small>YOUR DAILY REMINDER</small></div>
+    <div class="profile">
+      <div class="profile-avatar">N</div>
+      <div class="profile-info"><b>Nada</b><small>Personal workspace</small></div>
+      <button class="more-btn" id="settingsBtn" aria-label="الإعدادات">···</button>
+    </div>
+    <div class="side-version">NADA ANALYTICS <span>v3.0</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-right">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="القائمة">☰</button>
+        <div class="crumb"><span>WORKSPACE</span><b>/</b><strong id="viewTitle">نظرة عامة</strong></div>
+      </div>
+      <div class="topbar-left">
+        <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="ابحثي في مهامك..."></label>
+        <span class="top-date" id="topDate"></span>
+        <button class="icon-button theme-button" id="themeToggle" title="تبديل المظهر" aria-label="تبديل المظهر">☼</button>
+        <button class="user-chip" id="userChip"><span class="online-dot"></span><b>N</b><span>Nada</span><span class="chevron">⌄</span></button>
+      </div>
+    </header>
+
+    <section class="view active" id="view-overview">
+      <div class="hero-row">
+        <div><div class="eyebrow"><span class="lime-dot"></span> YOUR PERSONAL COMMAND CENTER</div><h1>مساحة يومك، <span>تحت سيطرتك.</span></h1><p class="muted">كل هدف كبير بيبدأ بخطوة صغيرة محسوبة.</p></div>
+        <div class="hero-actions"><div class="date-display"><small>تاريخ اليوم</small><b id="heroDate"></b></div><button class="btn-primary" id="heroAddTask"><span>＋</span> إضافة مهمة</button></div>
+      </div>
+
+      <div class="filter-strip">
+        <div class="filter-label"><span class="lime-dot"></span> LIVE OVERVIEW</div>
+        <div class="filter-controls"><span>نظرة اليوم</span><span class="filter-separator">•</span><span id="overviewDate"></span><span class="live-pill"><i></i> مباشر</span></div>
+      </div>
+
+      <div class="metric-grid">
+        <article class="metric-card metric-highlight"><div class="metric-head"><span>إجمالي المهام</span><span class="metric-icon">▦</span></div><div class="metric-value" id="metricTasks">0</div><div class="metric-foot"><span class="trend up">↗ <b id="metricDone">0 مكتملة</b></span><span>مهام اليوم</span></div><div class="metric-line"><i id="metricTaskBar"></i></div></article>
+        <article class="metric-card"><div class="metric-head"><span>وقت التركيز</span><span class="metric-icon blue-icon">◷</span></div><div class="metric-value" id="metricFocus">0<span class="unit">د</span></div><div class="metric-foot"><span class="trend neutral">FOCUS TIME</span><span>اليوم</span></div><div class="metric-line blue-line"><i id="metricFocusBar"></i></div></article>
+        <article class="metric-card metric-now-card"><div class="metric-head"><span>الوقت الآن</span><span class="metric-icon">◷</span></div><div class="now-clock" id="nowClock">--:--:--</div><div class="now-task-label" id="nowTaskStatus">المهمة الحالية / التالية</div><div class="now-task-title" id="nowTaskTitle">استمتعي بيومك ✨</div><div class="now-countdown-row"><span id="nowTaskCountdownLabel">المتبقي</span><b id="nowTaskCountdown">--:--:--</b></div><div class="metric-line"><i id="nowTaskProgress"></i></div><small class="now-task-time" id="nowTaskTime"></small></article>
+        <article class="metric-card"><div class="metric-head"><span>إجمالي التحويشة</span><span class="metric-icon green-icon">◈</span></div><div class="metric-value compact" id="metricSavings">0 <span class="unit">ج.م</span></div><div class="metric-foot"><span class="trend up">↗ <b id="metricSavingsToday">+0 اليوم</b></span><span>كل المدخرات</span></div><div class="metric-line green-line"><i id="metricSavingsBar"></i></div></article>
+        <article class="metric-card"><div class="metric-head"><span>إنجاز العادات</span><span class="metric-icon orange-icon">✳</span></div><div class="metric-value" id="metricHabits">0<span class="unit">%</span></div><div class="metric-foot"><span class="trend neutral">DAILY ROUTINE</span><span id="metricHabitCount">0 من 0</span></div><div class="metric-line orange-line"><i id="metricHabitBar"></i></div></article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="widget task-widget">
+          <div class="widget-head"><div><div class="eyebrow">TODAY'S PRIORITIES</div><h2>مهام اليوم</h2></div><button class="subtle-link" data-open="tasks">عرض الكل <span>←</span></button></div>
+          <div id="overviewTaskList" class="task-list"></div>
+          <div class="empty-state hidden" id="overviewTaskEmpty"><span>✦</span><b>يوم جديد، بداية جديدة</b><small>أضيفي أول مهمة وابدئي إنجازك.</small></div>
+        </section>
+        <section class="widget routine-widget">
+          <div class="widget-head"><div><div class="eyebrow">DAILY CONSISTENCY</div><h2>روتينك اليومي</h2></div><button class="round-arrow" data-open="habits">↗</button></div>
+          <div class="routine-progress"><div class="ring" id="habitRing"><div><b id="ringPercent">0%</b><small>مكتمل</small></div></div><div class="routine-copy"><b id="routineCount">0 / 0</b><small>عادات تم إنجازها</small><span>استمري على نفس الإيقاع.</span></div></div>
+          <div class="routine-mini-list" id="overviewHabitList"></div>
+          <button class="widget-bottom-link" data-open="habits">متابعة كل العادات <span>←</span></button>
+        </section>
+        <section class="widget trend-widget">
+          <div class="widget-head"><div><div class="eyebrow">SAVINGS PERFORMANCE</div><h2>نمو التحويشة</h2></div><select id="overviewSavingsRange" class="dark-select"><option value="week">7 أيام</option><option value="month">30 يوم</option><option value="year">12 شهر</option></select></div>
+          <div class="chart-summary"><b id="overviewChartTotal">0 ج.م</b><span id="overviewChartCaption">الإضافة والسحب في الفترة</span></div>
+          <div class="bar-chart" id="overviewSavingsChart"></div>
+        </section>
+        <section class="widget focus-widget">
+          <div class="widget-head"><div><div class="eyebrow">FOCUS SESSION</div><h2>جلسة تركيز</h2></div><span class="focus-status" id="focusStatus"><i></i> جاهز للبدء</span></div>
+          <div class="focus-timer"><div class="timer-orbit"><div><strong id="focusClock">25:00</strong><small>MINUTES</small></div></div></div>
+          <div class="focus-controls"><button class="btn-primary" id="focusStart">ابدئي التركيز</button><button class="icon-button" id="focusReset" title="إعادة ضبط">↻</button></div>
+          <div class="focus-caption">جلسة تركيز مستقلة — 25 دقيقة</div>
+        </section>
+      </div>
+      <div class="bottom-note"><span class="lime-dot"></span><span>بياناتك محفوظة على هذا الجهاز تلقائيًا.</span><span class="bottom-note-right">DESIGNED FOR YOUR PROGRESS</span></div>
+    </section>
+
+    <section class="view" id="view-tasks">
+      <div class="page-heading"><div><div class="eyebrow">PLAN · PRIORITIZE · COMPLETE</div><h1>المهام والتركيز</h1><p class="muted">حوّلي خططك إلى خطوات واضحة قابلة للإنجاز.</p></div><button class="btn-primary" id="addTaskButton">＋ مهمة جديدة</button></div>
+      <div class="task-toolbar"><div class="segmented" id="taskFilters"><button class="selected" data-filter="today">اليوم</button><button data-filter="all">كل المهام</button><button data-filter="active">قيد التنفيذ</button><button data-filter="done">مكتملة</button></div><div class="toolbar-count" id="taskCountLabel">0 مهمة</div></div>
+      <div class="widget full-widget"><div id="fullTaskList" class="task-list full-task-list"></div><div class="empty-state hidden" id="fullTaskEmpty"><span>☷</span><b>لا توجد مهام هنا</b><small>أضيفي مهمة جديدة لتنظيم وقتك.</small></div></div>
+    </section>
+
+    <section class="view" id="view-habits">
+      <div class="page-heading"><div><div class="eyebrow">CONSISTENCY IS YOUR SUPERPOWER</div><h1>العادات اليومية</h1><p class="muted">تابعي التزامك اليومي وابني روتينًا يدعم أهدافك.</p></div><button class="btn-primary" id="addHabitButton">＋ عادة جديدة</button></div>
+      <div class="habit-overview widget"><div><div class="eyebrow">TODAY'S COMPLETION</div><h2 id="habitOverviewTitle">بداية موفقة!</h2><p class="muted" id="habitOverviewText">كل عادة صغيرة بتقربك من هدفك.</p></div><div class="habit-overview-stat"><b id="habitOverviewPercent">0%</b><div class="metric-line"><i id="habitOverviewBar"></i></div></div></div>
+      <div class="habit-grid" id="habitGrid"></div>
+    </section>
+
+    <section class="view" id="view-savings">
+      <div class="page-heading"><div><div class="eyebrow">SAVE WITH PURPOSE</div><h1>التحويشة</h1><p class="muted">كل تحويل بتسجليه هو خطوة أقرب لهدفك.</p></div></div>
+      <div class="savings-layout">
+        <section class="widget savings-balance"><div class="eyebrow">TOTAL SAVINGS</div><div class="balance-number" id="savingsBalance">0 <small>EGP</small></div><p>إجمالي المبالغ اللي سجلتيها</p><div class="balance-watermark">◈</div><div class="balance-bottom"><span>عدد التحويلات</span><b id="depositCount">0</b></div></section>
+        <section class="widget deposit-widget"><div class="widget-head"><div><div class="eyebrow">NEW DEPOSIT</div><h2>تسجيل تحويل</h2></div><span class="deposit-symbol">＋</span></div>
+          <form id="depositForm"><label for="depositType">نوع العملية</label><select id="depositType" class="text-input"><option value="deposit">إضافة للمدخرات</option><option value="withdraw">سحب من المدخرات</option></select><label for="depositAmount">المبلغ بالجنيه المصري</label><div class="amount-input"><input id="depositAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required><span>EGP</span></div>
+          <div class="quick-label">اختاري مبلغ سريع</div><div class="quick-amounts"><button type="button" data-amount="5">5</button><button type="button" data-amount="10">10</button><button type="button" data-amount="15">15</button><button type="button" data-amount="20">20</button><button type="button" data-amount="30">30</button><button type="button" data-amount="35">35</button></div>
+          <label for="depositDate">تاريخ العملية</label><input id="depositDate" class="text-input" type="date" required>
+          <label for="depositNote">ملاحظة <small>(اختياري)</small></label><input id="depositNote" class="text-input" type="text" maxlength="90" placeholder="مثال: تحويشة يوم الخميس">
+          <button class="btn-primary full-width" type="submit">＋ تسجيل التحويل</button></form>
+        </section>
+      </div>
+      <section class="widget history-widget"><div class="widget-head"><div><div class="eyebrow">TRANSACTION LOG</div><h2>سجل التحويلات</h2></div><select class="dark-select" id="depositPeriod"><option value="all">كل الفترات</option><option value="day">اليوم</option><option value="week">آخر 7 أيام</option><option value="month">هذا الشهر</option><option value="year">هذه السنة</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الملاحظة</th><th>المبلغ</th><th>إجراء</th></tr></thead><tbody id="depositTable"></tbody></table></div><div class="empty-state hidden" id="depositEmpty"><span>◈</span><b>لسه مفيش تحويلات</b><small>سجّلي أول مبلغ في تحويشتك.</small></div>
+      </section>
+    </section>
+
+    <section class="view" id="view-insights">
+      <div class="page-heading insights-heading"><div><div class="eyebrow">MEASURE WHAT MATTERS</div><h1>التحليلات والتقارير</h1><p class="muted">اختاري الفترة وشوفي أداءك بالأرقام — يومي، أسبوعي، شهري أو سنوي.</p></div></div>
+      <div class="period-switch" id="insightPeriods" role="group" aria-label="الفترة الزمنية">
+        <button class="selected" data-period="day">يومي</button><button data-period="week">أسبوعي</button><button data-period="month">شهري</button><button data-period="year">سنوي</button>
+      </div>
+      <div class="period-caption"><span class="lime-dot"></span><b id="insightPeriodTitle">ملخص اليوم</b><small id="insightPeriodDates"></small></div>
+      <div class="insight-metrics insight-metrics-six">
+        <article class="metric-card"><div class="metric-head"><span>مهام مكتملة</span><span class="metric-icon">✓</span></div><div class="metric-value" id="insightDone">0</div><div class="metric-foot"><span>من <b id="insightTaskTotal">0</b> مهمة</span></div></article>
+        <article class="metric-card"><div class="metric-head"><span>معدل الإنجاز</span><span class="metric-icon green-icon">↗</span></div><div class="metric-value" id="insightRate">0<span class="unit">%</span></div><div class="metric-foot"><span>نسبة المهام المكتملة</span></div></article>
+        <article class="metric-card"><div class="metric-head"><span>وقت التركيز</span><span class="metric-icon blue-icon">◷</span></div><div class="metric-value" id="insightFocus">0<span class="unit">د</span></div><div class="metric-foot"><span>دقائق تركيز مسجلة</span></div></article>
+        <article class="metric-card"><div class="metric-head"><span>التحويشة</span><span class="metric-icon green-icon">◈</span></div><div class="metric-value compact" id="insightSavings">0 <span class="unit">ج.م</span></div><div class="metric-foot"><span>تحويلات الفترة</span></div></article>
+        <article class="metric-card"><div class="metric-head"><span>العادات المنجزة</span><span class="metric-icon orange-icon">✳</span></div><div class="metric-value" id="insightHabits">0</div><div class="metric-foot"><span>مرات إكمال العادات</span></div></article>
+        <article class="metric-card"><div class="metric-head"><span>متوسط إنجاز العادات</span><span class="metric-icon">◎</span></div><div class="metric-value" id="insightHabitRate">0<span class="unit">%</span></div><div class="metric-foot"><span>من إجمالي فرص العادات</span></div></article>
+      </div>
+      <div class="insights-grid"><section class="widget"><div class="widget-head"><div><div class="eyebrow">SAVINGS TREND</div><h2>تطور التحويشة</h2></div><span class="chart-period-tag" id="savingsChartTag">اليوم</span></div><div class="large-chart" id="insightSavingsChart"></div></section>
+      <section class="widget"><div class="widget-head"><div><div class="eyebrow">TASK COMPLETION</div><h2>حالة المهام</h2></div></div><div class="completion-visual"><div class="completion-ring" id="completionRing"><div><b id="completionPercent">0%</b><small>إنجاز</small></div></div><div class="completion-legend"><span><i class="legend-done"></i> مكتملة <b id="legendDone">0</b></span><span><i class="legend-pending"></i> غير مكتملة <b id="legendPending">0</b></span></div></div></section></div>
+      <section class="widget insight-detail-widget"><div class="widget-head"><div><div class="eyebrow">PERIOD BREAKDOWN</div><h2>ملخص الفترة</h2></div></div><div class="breakdown-grid"><div><small>إجمالي التحويلات</small><b id="breakdownDeposits">0 ج.م</b></div><div><small>عدد مرات التحويل</small><b id="breakdownDepositCount">0</b></div><div><small>مهام غير مكتملة</small><b id="breakdownPending">0</b></div><div><small>عدد العادات المتابعة</small><b id="breakdownHabitTypes">0</b></div></div></section>
+    </section>
+    <footer class="app-footer"><span>NADA PERSONAL ANALYTICS</span><span>خطوة صغيرة كل يوم تصنع فرقًا كبيرًا.</span></footer>
+  </main>
+</div>
+
+<dialog class="modal" id="taskModal"><form id="taskForm"><div class="modal-head"><div><div class="eyebrow">ADD TO YOUR PLAN</div><h2>مهمة جديدة</h2></div><button type="button" class="close-modal" data-close="taskModal">×</button></div>
+  <label for="taskName">اسم المهمة</label><input id="taskName" class="text-input" type="text" maxlength="75" placeholder="مثال: مذاكرة محاضرة إدارة المنزل" required>
+  <div class="form-row task-time-row"><div><label for="taskEndTime">إلى الساعة</label><input id="taskEndTime" class="text-input" type="time" required></div><div><label for="taskStartTime">من الساعة</label><input id="taskStartTime" class="text-input" type="time" required></div></div><small class="muted">حددي وقت البداية والنهاية بالساعات والدقائق.</small>
+  <label for="taskCategory">التصنيف</label><select id="taskCategory" class="text-input" required></select><button type="button" class="subtle-link" id="manageCategoriesButton" style="margin-top:7px">⚙ إدارة قائمة التصنيفات</button>
+  <label for="taskDue">تاريخ البداية</label><input id="taskDue" class="text-input" type="date" required>
+  <label for="taskRepeat">التكرار</label><select id="taskRepeat" class="text-input" required><option value="" disabled selected>اختاري التكرار</option><option value="none">مرة واحدة</option><option value="daily">يوميًا</option><option value="weekly">أيام محددة</option></select>
+  <div id="repeatDays" class="repeat-days hidden"><small>اختاري أيام التكرار</small><div class="repeat-day-options"><label><input type="checkbox" name="repeatDay" value="0"> الأحد</label><label><input type="checkbox" name="repeatDay" value="1"> الاثنين</label><label><input type="checkbox" name="repeatDay" value="2"> الثلاثاء</label><label><input type="checkbox" name="repeatDay" value="3"> الأربعاء</label><label><input type="checkbox" name="repeatDay" value="4"> الخميس</label><label><input type="checkbox" name="repeatDay" value="5"> الجمعة</label><label><input type="checkbox" name="repeatDay" value="6"> السبت</label></div></div>
+  <button class="btn-primary full-width" type="submit">حفظ المهمة</button></form></dialog>
+<dialog class="modal" id="categoryModal"><div class="modal-head"><div><div class="eyebrow">TASK CATEGORIES</div><h2>إدارة التصنيفات</h2></div><button type="button" class="close-modal" data-close="categoryModal">×</button></div><form id="categoryForm"><label for="categoryName">اسم التصنيف</label><input id="categoryName" class="text-input" type="text" maxlength="35" placeholder="مثال: قراءة" required><button class="btn-primary full-width" type="submit">＋ إضافة تصنيف</button></form><div id="categoryList" style="margin-top:14px"></div></dialog>
+<dialog class="modal" id="habitModal"><form id="habitForm"><div class="modal-head"><div><div class="eyebrow">BUILD A ROUTINE</div><h2>إضافة عادة</h2></div><button type="button" class="close-modal" data-close="habitModal">×</button></div><label for="habitName">اسم العادة</label><input id="habitName" class="text-input" type="text" maxlength="55" placeholder="مثال: قراءة القرآن" required><button class="btn-primary full-width" type="submit">إضافة العادة</button></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js?v=20261231-2"></script>
+</body>
+</html>
